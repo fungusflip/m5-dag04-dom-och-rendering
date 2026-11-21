@@ -15,7 +15,34 @@ import { billigast } from "./meny";
 // 5. Lägg klassen "dagens" på #hero med classList.add. Ta bort den med classList.remove.
 // 6. Säkerhetsförsök: sätt p.innerHTML = '<img src="x" onerror="console.log(\'Attack!\')">'
 //    Vad händer i Console? Byt sedan till p.textContent med samma text. Vad händer nu?
-// TODO
+const h1 = document.querySelector("h1");
+console.log(h1?.textContent);
+
+const heroRubrik = document.querySelector<HTMLElement>("#hero-rubrik");
+if (heroRubrik) {
+  heroRubrik.textContent = "Välkommen in!";
+}
+
+// querySelector ger EN träff (eller null), querySelectorAll ger alla träffar (en lista).
+for (const lank of document.querySelectorAll<HTMLAnchorElement>("nav a")) {
+  console.log(lank.href, lank.textContent);
+}
+
+const hero = document.querySelector<HTMLElement>("#hero");
+// Innan append finns p-elementet bara i minnet, inte på sidan.
+const tips = document.createElement("p");
+tips.textContent = "Dagens tips: prova en kardemummabulle.";
+hero?.append(tips);
+
+hero?.classList.add("dagens");
+hero?.classList.remove("dagens");
+
+// Säkerhetsförsök: med innerHTML skapas en riktig img som kör onerror (skriver "Attack!").
+// Jag lämnar det avstängt och kör den säkra varianten med textContent nedan.
+// tips.innerHTML = `<img src="x" onerror="console.log('Attack!')">`;
+tips.textContent = `<img src="x" onerror="console.log('Attack!')">`;
+// Varför aldrig innerHTML med data: Filip skriver själv med egna ord (FILIP FYLLER I).
+tips.textContent = "Dagens tips: prova en kardemummabulle."; // återställ efter försöket
 
 
 // DEL 2: koppla ihop med funktionerna i ui.js ----------------------------
@@ -23,4 +50,15 @@ import { billigast } from "./meny";
 // 8. Anropa visaMeny med menyn, och uppdateraRubrik med antalet rätter.
 // 9. Dagens rätt = den billigaste lunchen. Använd filter och billigast (från meny.js)
 //    och markeraDagensRatt.
-// TODO
+const lista = document.querySelector<HTMLElement>("#meny-lista");
+const rubrik = document.querySelector<HTMLElement>("#meny-rubrik");
+if (lista && rubrik) {
+  visaMeny(lista, meny);
+  uppdateraRubrik(rubrik, meny.length);
+
+  const luncher = meny.filter((r) => r.kategori === "lunch");
+  const dagens = billigast(luncher);
+  if (dagens) {
+    markeraDagensRatt(lista, dagens.id);
+  }
+}
